@@ -4,20 +4,23 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.racerush.app.R
 import com.racerush.app.databinding.FragmentTrackSelectBinding
-import com.racerush.app.ui.GameSessionViewModel
+import com.racerush.app.domain.model.RaceMode
+import com.racerush.app.ui.common.appViewModels
+import com.racerush.app.ui.common.bounceClick
+import com.racerush.app.ui.common.collectWhileStarted
+import com.racerush.app.ui.common.navigateSafe
 
-/** Selección de pista antes de iniciar la carrera. */
 class TrackSelectFragment : Fragment() {
 
     private var _binding: FragmentTrackSelectBinding? = null
     private val binding get() = _binding!!
-    private val session: GameSessionViewModel by activityViewModels()
+    private val viewModel by appViewModels { TrackSelectViewModel(it.users, it.results, it.catalog) }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentTrackSelectBinding.inflate(inflater, container, false)
@@ -28,14 +31,18 @@ class TrackSelectFragment : Fragment() {
         binding.header.tvTitle.setText(R.string.track_title)
         binding.header.btnBack.setOnClickListener { findNavController().navigateUp() }
 
-        val adapter = TrackAdapter(session.tracks) { session.selectTrack(it) }
+        val adapter = TrackAdapter { viewModel.select(it) }
         binding.rvTracks.layoutManager = LinearLayoutManager(requireContext())
         binding.rvTracks.adapter = adapter
 
-        session.selectedTrack.observe(viewLifecycleOwner) { adapter.setSelected(it.id) }
+        collectWhileStarted(viewModel.state) { s ->
+            adapter.selectedId = s.selectedId
+            adapter.submitList(s.items)
+        }
 
-        binding.btnStartRace.setOnClickListener {
-            findNavController().navigate(R.id.action_track_to_race)
+        binding.btnStart.bounceClick {
+            navigateSafe(R.id.action_track_to_race,
+                bundleOf("trackId" to viewModel.state.value.selectedId, "mode" to RaceMode.QUICK.name))
         }
     }
 

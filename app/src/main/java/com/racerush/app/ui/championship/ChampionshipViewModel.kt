@@ -1,31 +1,83 @@
 package com.racerush.app.ui.championship
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.racerush.app.data.model.Championship
-import com.racerush.app.data.model.Standing
-import com.racerush.app.data.repository.FakeRaceRepository
-import com.racerush.app.data.repository.RaceRepository
+import androidx.lifecycle.viewModelScope
+import com.racerush.app.domain.model.Championship
+import com.racerush.app.domain.model.Difficulty
+import com.racerush.app.domain.model.Standing
+import com.racerush.app.domain.repository.ChampionshipRepository
+import com.racerush.app.domain.repository.GameCatalogRepository
+import com.racerush.app.domain.repository.UserRepository
+import com.racerush.app.domain.usecase.GameRules
+import com.racerush.app.domain.usecase.JoinChampionshipUseCase
+import com.racerush.app.domain.usecase.JoinErrors
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
-/** Clasificación del campeonato e inscripción (formulario 2). */
+data class ChampionshipUiState(
+    val loading: Boolean = true,
+    val championship: Championship? = null,
+    val standings: List<Standing> = emptyList()
+)
+
+/** Clasificación del campeonato (se recalcula en vivo desde Room). */
+@OptIn(ExperimentalCoroutinesApi::class)
 class ChampionshipViewModel(
-    private val repository: RaceRepository = FakeRaceRepository
+    private val users: UserRepository,
+    private val championships: ChampionshipRepository,
+    private val catalog: GameCatalogRepository
 ) : ViewModel() {
 
-    private val _standings = MutableLiveData<List<Standing>>()
-    val standings: LiveData<List<Standing>> = _standings
+    val state: StateFlow<ChampionshipUiState> = users.observeCurrentUser().flatMapLatest { user ->
+        if (user == null) flowOf(ChampionshipUiState(loading = false))
+        else championships.observe(user.id).map { champ ->
+            ChampionshipUiState(
+                loading = false,
+                championship = champ,
+                standings = champ?.let { GameRules.standings(it.alias, catalog.rivalNames(), it.roundOrders) }.orEmpty()
+            )
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ChampionshipUiState())
 
-    val championships: List<Championship> = repository.getChampionships()
+    fun newSeason() {
+        viewModelScope.launch {
+            val user = users.observeCurrentUser().filterNotNull().first()
+            championships.startNewSeason(user.id)
+        }
+    }
+}
 
-    private val _joined = MutableLiveData(false)
-    val joined: LiveData<Boolean> = _joined
+data class JoinUiState(val errors: JoinErrors = JoinErrors(), val done: Boolean = false, val suggestedAlias: String = "")
 
-    fun loadStandings() { _standings.value = repository.getStandings() }
+/** Formulario 2: inscripción a una carrera o campeonato. */
+class JoinChampionshipViewModel(
+    users: UserRepository,
+    private val join: JoinChampionshipUseCase
+) : ViewModel() {
 
-    fun join(alias: String, championship: Championship, category: String) {
-        _joined.value = repository.joinChampionship(alias.trim(), championship, category)
+    private val _state = MutableStateFlow(JoinUiState())
+    val state: StateFlow<JoinUiState> = _state.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            users.currentUser()?.let { u -> _state.value = _state.value.copy(suggestedAlias = u.name) }
+        }
     }
 
-    fun onJoinHandled() { _joined.value = false }
+    fun submit(alias: String, difficulty: Difficulty, acceptedRules: Boolean) {
+        viewModelScope.launch {
+            val errors = join(alias, difficulty, acceptedRules)
+            _state.value = _state.value.copy(errors = errors, done = errors.isValid)
+        }
+    }
 }

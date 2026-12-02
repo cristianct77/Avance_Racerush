@@ -5,26 +5,23 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
-import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import com.google.android.material.snackbar.Snackbar
 import com.racerush.app.R
 import com.racerush.app.databinding.FragmentGarageBinding
-import com.racerush.app.ui.GameSessionViewModel
+import com.racerush.app.ui.common.appViewModels
+import com.racerush.app.ui.common.bounceClick
+import com.racerush.app.ui.common.collectWhileStarted
+import com.racerush.app.ui.common.popIn
 
-/**
- * Garaje / Selección de auto. Con playFlow = true continúa a la selección de pista;
- * con playFlow = false (botón GARAJE del menú) guarda el auto y vuelve al menú.
- */
 class GarageFragment : Fragment() {
 
     private var _binding: FragmentGarageBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: GarageViewModel by viewModels()
-    private val session: GameSessionViewModel by activityViewModels()
+    private val viewModel by appViewModels { GarageViewModel(it.users, it.catalog, it.buyCar) }
+    private var lastCarId = -1
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentGarageBinding.inflate(inflater, container, false)
@@ -32,41 +29,50 @@ class GarageFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val playFlow = arguments?.getBoolean("playFlow", true) ?: true
-
         binding.header.tvTitle.setText(R.string.garage_title)
         binding.header.btnBack.setOnClickListener { findNavController().navigateUp() }
-        binding.btnSelectCar.setText(if (playFlow) R.string.select_car else R.string.save_car)
+        binding.btnPrev.bounceClick { viewModel.previous() }
+        binding.btnNext.bounceClick { viewModel.next() }
+        binding.btnAction.bounceClick { viewModel.primaryAction() }
 
-        viewModel.start(session.selectedCar.value)
-
-        binding.btnPrev.setOnClickListener { viewModel.previous() }
-        binding.btnNext.setOnClickListener { viewModel.next() }
-
-        viewModel.currentCar.observe(viewLifecycleOwner) { car ->
-            binding.tvCarName.text = "< ${car.name} >"
-            binding.carBody.backgroundTintList =
-                ColorStateList.valueOf(ContextCompat.getColor(requireContext(), car.colorRes))
-            binding.pbSpeed.progress = car.speed
-            binding.pbGrip.progress = car.grip
-            binding.pbBoost.progress = car.boost
+        collectWhileStarted(viewModel.state) { s ->
+            val car = s.car ?: return@collectWhileStarted
+            if (car.id != lastCarId) {
+                lastCarId = car.id
+                binding.preview.popIn()
+                binding.statSpeed.setProgressCompat(car.speed, true)
+                binding.statGrip.setProgressCompat(car.grip, true)
+                binding.statBoost.setProgressCompat(car.boost, true)
+            }
+            binding.preview.setCar(car.colorArgb, isLocked = !s.owned)
+            binding.tvCarName.text = car.name
+            binding.tvCarName.setTextColor(car.colorArgb)
+            binding.tvIndex.text = getString(R.string.progress_value, s.index + 1, s.total)
+            binding.tvTopSpeed.text = getString(R.string.car_top_speed, car.maxSpeedKmh.toInt())
+            binding.tvRating.text = getString(R.string.car_rating, car.rating)
             binding.tvSpeed.text = car.speed.toString()
             binding.tvGrip.text = car.grip.toString()
             binding.tvBoost.text = car.boost.toString()
-        }
-        viewModel.index.observe(viewLifecycleOwner) { i ->
-            binding.tvCarIndex.text = "${i + 1} / ${viewModel.cars.size}"
+            binding.tvCoins.text = s.coins.toString()
+            binding.lockBadge.isVisible = !s.owned
+            val tint = ColorStateList.valueOf(car.colorArgb)
+            listOf(binding.statSpeed, binding.statGrip, binding.statBoost).forEach { it.setIndicatorColor(car.colorArgb) }
+            binding.btnAction.isEnabled = !s.selected
+            binding.btnAction.text = when {
+                s.selected -> getString(R.string.selected_car)
+                s.owned -> getString(R.string.select_car)
+                else -> getString(R.string.buy_car, car.price)
+            }
+            binding.btnAction.setIconResource(if (s.owned) R.drawable.ic_check else R.drawable.ic_coin)
+            binding.carGlow.backgroundTintList = tint
         }
 
-        binding.btnSelectCar.setOnClickListener {
-            val car = viewModel.currentCar.value ?: return@setOnClickListener
-            session.selectCar(car)
-            if (playFlow) {
-                findNavController().navigate(R.id.action_garage_to_track)
-            } else {
-                Toast.makeText(requireContext(), getString(R.string.car_saved, car.name), Toast.LENGTH_SHORT).show()
-                findNavController().navigateUp()
+        collectWhileStarted(viewModel.eventFlow) { e ->
+            val msg = when (e) {
+                is GarageEvent.Bought -> getString(R.string.car_bought, e.carName)
+                is GarageEvent.MissingCoins -> getString(R.string.not_enough_coins, e.amount)
             }
+            Snackbar.make(binding.root, msg, Snackbar.LENGTH_SHORT).show()
         }
     }
 
