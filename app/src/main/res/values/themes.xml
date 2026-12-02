@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.RaceRush" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/rr_red</item>
+        <item name="colorOnPrimary">@color/rr_white</item>
+        <item name="colorPrimaryContainer">@color/rr_red_dark</item>
+        <item name="colorSecondary">@color/rr_yellow</item>
+        <item name="colorOnSecondary">@color/rr_bg</item>
+        <item name="colorTertiary">@color/rr_cyan</item>
+        <item name="colorSurface">@color/rr_surface</item>
+        <item name="colorOnSurface">@color/rr_text</item>
+        <item name="colorOnSurfaceVariant">@color/rr_text_secondary</item>
+        <item name="colorOutline">@color/rr_outline</item>
+        <item name="colorError">#FF5A5F</item>
+        <item name="android:colorBackground">@color/rr_bg</item>
+        <item name="android:windowBackground">@color/rr_bg</item>
+        <item name="android:statusBarColor">@color/rr_bg</item>
+        <item name="android:navigationBarColor">@color/rr_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="textInputStyle">@style/Widget.RaceRush.TextInput</item>
+        <item name="materialCardViewStyle">@style/Widget.RaceRush.Card</item>
+    </style>
+
+    <!-- Botones -->
+    <style name="Widget.RaceRush.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">10dp</item>
+    </style>
+
+    <style name="Widget.RaceRush.Button.Primary">
+        <item name="backgroundTint">@color/rr_red</item>
+        <item name="android:textColor">@color/rr_white</item>
+        <item name="iconTint">@color/rr_white</item>
+    </style>
+
+    <style name="Widget.RaceRush.Button.Accent">
+        <item name="backgroundTint">@color/rr_yellow</item>
+        <item name="android:textColor">@color/rr_bg</item>
+        <item name="iconTint">@color/rr_bg</item>
+    </style>
+
+    <style name="Widget.RaceRush.Button.Secondary">
+        <item name="backgroundTint">@color/rr_surface_high</item>
+        <item name="android:textColor">@color/rr_text</item>
+        <item name="iconTint">@color/rr_text</item>
+        <item name="strokeColor">@color/rr_outline</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.RaceRush.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/rr_text_secondary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Tarjetas -->
+    <style name="Widget.RaceRush.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/rr_surface</item>
+        <item name="cardCornerRadius">@dimen/card_radius</item>
+        <item name="strokeColor">@color/rr_outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Campos de texto -->
+    <style name="Widget.RaceRush.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/rr_red</item>
+        <item name="hintTextColor">@color/rr_text_secondary</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="startIconTint">@color/rr_text_secondary</item>
+    </style>
+
+    <!-- Tipografía -->
+    <style name="TextAppearance.RaceRush.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:textColor">@color/rr_text</item>
+        <item name="android:textStyle">bold|italic</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="TextAppearance.RaceRush.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/rr_text</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.RaceRush.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">@color/rr_text_secondary</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.RaceRush.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/rr_text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.RaceRush.Hud" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/rr_white</item>
+        <item name="android:textStyle">bold|italic</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:shadowColor">@color/rr_black</item>
+        <item name="android:shadowRadius">6</item>
+    </style>
+</resources>

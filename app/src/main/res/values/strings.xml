@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RaceRush</string>
+    <string name="app_title">RACERUSH</string>
+    <string name="tagline">Corre. Compite. Gana.</string>
+    <string name="back">Volver</string>
+
+    <!-- Tutorial -->
+    <string name="onb_title_1">Conduce en tiempo real</string>
+    <string name="onb_desc_1">Gira con los botones o inclinando el teléfono. En las curvas el auto se va hacia afuera: ¡corrígelo!</string>
+    <string name="onb_title_2">Activa el nitro</string>
+    <string name="onb_desc_2">Mantén presionado el botón del rayo para acelerar. Se recarga solo y con las cápsulas cian de la pista.</string>
+    <string name="onb_title_3">Esquiva y recolecta</string>
+    <string name="onb_desc_3">Las monedas doradas van a tu billetera. Evita los conos y las manchas de aceite, y no choques con los rivales.</string>
+    <string name="onb_title_4">Gana el campeonato</string>
+    <string name="onb_desc_4">Corre las 4 rondas, suma puntos estilo F1, sube de nivel y compra autos más rápidos en el garaje.</string>
+    <string name="onb_next">SIGUIENTE</string>
+    <string name="onb_skip">OMITIR</string>
+    <string name="onb_start">¡A CORRER!</string>
+
+    <!-- Autenticación -->
+    <string name="login_title">Iniciar sesión</string>
+    <string name="login_subtitle">Bienvenido de vuelta, piloto</string>
+    <string name="register_title">Crear cuenta</string>
+    <string name="register_subtitle">Únete a la parrilla de salida</string>
+    <string name="full_name">Nombre de piloto</string>
+    <string name="email">Correo electrónico</string>
+    <string name="password">Contraseña</string>
+    <string name="confirm_password">Confirmar contraseña</string>
+    <string name="login_button">INGRESAR</string>
+    <string name="register_button">CREAR CUENTA</string>
+    <string name="no_account">¿No tienes cuenta? Regístrate</string>
+    <string name="have_account">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="error_required">Campo obligatorio</string>
+    <string name="error_email">Correo no válido</string>
+    <string name="error_password">Mínimo 6 caracteres</string>
+    <string name="error_password_match">Las contraseñas no coinciden</string>
+    <string name="error_name_short">Mínimo 3 caracteres</string>
+    <string name="error_wrong_credentials">Correo o contraseña incorrectos</string>
+    <string name="error_email_taken">Ya existe una cuenta con ese correo</string>
+
+    <!-- Inicio -->
+    <string name="home_greeting">Hola, %1$s</string>
+    <string name="level_value">Nivel %1$d</string>
+    <string name="xp_progress">%1$d / %2$d XP</string>
+    <string name="play">JUGAR</string>
+    <string name="quick_race">Carrera rápida · %1$s</string>
+    <string name="tile_championship">Campeonato</string>
+    <string name="tile_championship_round">Ronda %1$d de %2$d</string>
+    <string name="tile_championship_join">Inscríbete y compite</string>
+    <string name="tile_championship_done">Temporada terminada</string>
+    <string name="tile_garage">Garaje</string>
+    <string name="tile_garage_sub">%1$d de %2$d autos</string>
+    <string name="tile_leaderboard">Clasificación</string>
+    <string name="tile_leaderboard_sub">Mejores tiempos</string>
+    <string name="tile_profile">Perfil</string>
+    <string name="tile_profile_sub">Logros y estadísticas</string>
+    <string name="settings">Ajustes</string>
+    <string name="how_to_play">Cómo jugar</string>
+    <string name="notifications">Notificaciones</string>
+
+    <!-- Garaje -->
+    <string name="garage_title">GARAJE</string>
+    <string name="stat_speed">Velocidad</string>
+    <string name="stat_grip">Agarre</string>
+    <string name="stat_boost">Impulso</string>
+    <string name="car_top_speed">Vel. máx. %1$d km/h</string>
+    <string name="car_rating">Calificación %1$d</string>
+    <string name="select_car">SELECCIONAR</string>
+    <string name="selected_car">SELECCIONADO</string>
+    <string name="continue_button">CONTINUAR</string>
+    <string name="buy_car">COMPRAR · %1$d</string>
+    <string name="not_enough_coins">Te faltan %1$d monedas</string>
+    <string name="car_bought">¡%1$s desbloqueado!</string>
+    <string name="locked">BLOQUEADO</string>
+    <string name="previous_car">Auto anterior</string>
+    <string name="next_car">Auto siguiente</string>
+
+    <!-- Pistas -->
+    <string name="track_title">SELECCIONAR PISTA</string>
+    <string name="track_info">%1$d vueltas · %2$d m</string>
+    <string name="difficulty_easy">Fácil</string>
+    <string name="difficulty_medium">Media</string>
+    <string name="difficulty_hard">Difícil</string>
+    <string name="difficulty_extreme">Extrema</string>
+    <string name="track_record">Tu récord: %1$s</string>
+    <string name="track_no_record">Sin récord todavía</string>
+    <string name="start_race">INICIAR CARRERA</string>
+
+    <!-- Carrera -->
+    <string name="hud_lap">VUELTA %1$d/%2$d</string>
+    <string name="hud_total">/%1$d</string>
+    <string name="hud_kmh">km/h</string>
+    <string name="nitro">Nitro</string>
+    <string name="steer_left">Girar a la izquierda</string>
+    <string name="steer_right">Girar a la derecha</string>
+    <string name="pause">Pausa</string>
+    <string name="tilt_hint">Inclina el teléfono para girar</string>
+    <string name="countdown_go">¡YA!</string>
+    <string name="event_overtake">¡ADELANTASTE!</string>
+    <string name="event_coin">+1 🪙</string>
+    <string name="event_nitro">¡NITRO!</string>
+    <string name="event_crash">¡CHOQUE!</string>
+    <string name="event_oil">¡ACEITE!</string>
+    <string name="event_lap">VUELTA %1$d</string>
+    <string name="event_last_lap">¡ÚLTIMA VUELTA!</string>
+    <string name="paused_title">PAUSA</string>
+    <string name="resume">CONTINUAR</string>
+    <string name="restart">REINICIAR</string>
+    <string name="exit_race">SALIR</string>
+
+    <!-- Resultados -->
+    <string name="result_victory">¡VICTORIA!</string>
+    <string name="result_podium">¡PODIO!</string>
+    <string name="result_finished">CARRERA TERMINADA</string>
+    <string name="result_summary">Terminaste %1$d° en %2$s</string>
+    <string name="result_position">Posición</string>
+    <string name="result_time">Tiempo</string>
+    <string name="result_best_lap">Mejor vuelta</string>
+    <string name="result_coins">Monedas</string>
+    <string name="result_coins_earned">+%1$d</string>
+    <string name="result_xp_earned">+%1$d XP</string>
+    <string name="result_new_record">¡NUEVO RÉCORD!</string>
+    <string name="result_previous_record">Récord anterior: %1$s</string>
+    <string name="result_level_up">¡Subiste al nivel %1$d!</string>
+    <string name="result_achievements">Logros: %1$s</string>
+    <string name="result_championship">Campeonato: vas %1$d° con %2$d pts</string>
+    <string name="result_championship_done">¡Temporada terminada! Quedaste %1$d°</string>
+    <string name="race_again">CORRER DE NUEVO</string>
+    <string name="next_round">SIGUIENTE RONDA</string>
+    <string name="view_championship">VER CAMPEONATO</string>
+    <string name="main_menu">MENÚ PRINCIPAL</string>
+
+    <!-- Campeonato -->
+    <string name="championship_title">CAMPEONATO</string>
+    <string name="championship_season">Temporada %1$d · %2$s</string>
+    <string name="difficulty_amateur">Amateur</string>
+    <string name="difficulty_pro">Profesional</string>
+    <string name="championship_round">Ronda %1$d de %2$d</string>
+    <string name="championship_next">Próxima pista: %1$s</string>
+    <string name="run_round">CORRER RONDA %1$d</string>
+    <string name="join_championship">INSCRIBIRME</string>
+    <string name="new_season">NUEVA TEMPORADA</string>
+    <string name="not_joined_title">Aún no estás inscrito</string>
+    <string name="not_joined_desc">Compite contra 5 pilotos en 4 rondas. Los puntos se reparten 25-18-15-12-10-8 y el campeón gana 2000 monedas.</string>
+    <string name="season_finished">¡Temporada terminada! Quedaste %1$d°</string>
+    <string name="points_value">%1$d pts</string>
+    <string name="wins_value">%1$d V</string>
+    <string name="standings">Clasificación</string>
+
+    <!-- Inscripción -->
+    <string name="join_title">INSCRIPCIÓN</string>
+    <string name="join_subtitle">Únete a una carrera o campeonato</string>
+    <string name="alias">Alias de piloto</string>
+    <string name="difficulty">Dificultad</string>
+    <string name="difficulty_amateur_desc">Amateur · rivales más lentos</string>
+    <string name="difficulty_pro_desc">Profesional · rivales al máximo</string>
+    <string name="accept_rules">Acepto el reglamento del campeonato</string>
+    <string name="join_button">CONFIRMAR INSCRIPCIÓN</string>
+    <string name="join_success">¡Inscripción registrada!</string>
+    <string name="error_rules">Debes aceptar el reglamento</string>
+
+    <!-- Notificaciones -->
+    <string name="notifications_title">NOTIFICACIONES</string>
+    <string name="notifications_empty">No tienes notificaciones</string>
+    <string name="clear_all">Borrar todo</string>
+    <string name="notif_channel_name">Eventos del juego</string>
+    <string name="notif_channel_desc">Resultados de carreras, campeonato y logros</string>
+    <string name="notif_race_title">¡Carrera completada!</string>
+    <string name="notif_race_body">Terminaste %1$s° en %2$s</string>
+    <string name="notif_record_title">¡Nuevo récord!</string>
+    <string name="notif_record_body">%1$s en %2$s</string>
+    <string name="notif_joined_title">Inscripción confirmada</string>
+    <string name="notif_joined_body">%1$s ya está en la parrilla del campeonato</string>
+    <string name="notif_champ_title">Actualización del campeonato</string>
+    <string name="notif_champ_body">Vas en el puesto #%1$s con %2$s pts</string>
+    <string name="notif_champ_won_title">¡Campeón!</string>
+    <string name="notif_champ_won_body">Ganaste la temporada %1$s. +2000 monedas</string>
+    <string name="notif_car_title">Nuevo auto</string>
+    <string name="notif_car_body">%1$s ya está en tu garaje</string>
+    <string name="notif_level_title">¡Subiste de nivel!</string>
+    <string name="notif_level_body">Ahora eres nivel %1$s</string>
+    <string name="notif_achievement_title">Logro desbloqueado</string>
+    <string name="notif_permission_denied">Sin permiso, las notificaciones solo se verán dentro de la app</string>
+
+    <!-- Clasificación -->
+    <string name="leaderboard_title">CLASIFICACIÓN</string>
+    <string name="leaderboard_global">GLOBAL · servicio REST</string>
+    <string name="leaderboard_local">LOCAL · este dispositivo</string>
+    <string name="leaderboard_empty">Sin tiempos todavía. ¡Sé el primero!</string>
+
+    <!-- Perfil -->
+    <string name="profile_title">PERFIL</string>
+    <string name="stat_races">Carreras</string>
+    <string name="stat_wins">Victorias</string>
+    <string name="stat_podiums">Podios</string>
+    <string name="stat_titles">Títulos</string>
+    <string name="stat_coins_earned">Monedas ganadas</string>
+    <string name="achievements">Logros</string>
+    <string name="history">Historial</string>
+    <string name="progress_value">%1$d/%2$d</string>
+    <string name="history_empty">Aún no has corrido. ¡Pisa el acelerador!</string>
+    <string name="history_item">%1$s · %2$s</string>
+    <string name="mode_quick">Rápida</string>
+    <string name="mode_championship">Campeonato</string>
+
+    <!-- Logros -->
+    <string name="ach_first_race">Primera vuelta</string>
+    <string name="ach_first_race_desc">Termina tu primera carrera</string>
+    <string name="ach_first_win">Bandera a cuadros</string>
+    <string name="ach_first_win_desc">Gana una carrera</string>
+    <string name="ach_podium">Cazador de podios</string>
+    <string name="ach_podium_desc">Sube al podio 5 veces</string>
+    <string name="ach_road_warrior">Guerrero del asfalto</string>
+    <string name="ach_road_warrior_desc">Completa 10 carreras</string>
+    <string name="ach_collector">Coleccionista</string>
+    <string name="ach_collector_desc">Gana 2000 monedas en total</string>
+    <string name="ach_garage">Dueño del garaje</string>
+    <string name="ach_garage_desc">Ten 3 autos</string>
+    <string name="ach_champion">Campeón</string>
+    <string name="ach_champion_desc">Gana un campeonato</string>
+    <string name="ach_veteran">Veterano</string>
+    <string name="ach_veteran_desc">Llega al nivel 5</string>
+
+    <!-- Ajustes -->
+    <string name="settings_title">AJUSTES</string>
+    <string name="settings_audio">Audio y vibración</string>
+    <string name="settings_sound">Efectos de sonido</string>
+    <string name="settings_vibration">Vibración</string>
+    <string name="settings_controls">Controles</string>
+    <string name="control_buttons">Botones</string>
+    <string name="control_tilt">Inclinación</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_value">Español (según el dispositivo)</string>
+    <string name="settings_notifications">Notificaciones del sistema</string>
+    <string name="settings_account">Cuenta</string>
+    <string name="settings_version">RaceRush v%1$s · Universidad Distrital</string>
+    <string name="logout">CERRAR SESIÓN</string>
+</resources>

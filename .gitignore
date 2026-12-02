@@ -1,0 +1,12 @@
+*.iml
+.gradle/
+/build/
+/app/build/
+/captures/
+/.idea/
+.DS_Store
+.externalNativeBuild/
+.cxx/
+
+# Credenciales locales (firestore.projectId / firestore.apiKey)
+local.properties
