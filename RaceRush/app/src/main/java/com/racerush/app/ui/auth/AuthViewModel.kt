@@ -1,74 +1,51 @@
 package com.racerush.app.ui.auth
 
-import android.util.Patterns
-import androidx.annotation.StringRes
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.racerush.app.R
-import com.racerush.app.data.repository.FakeRaceRepository
-import com.racerush.app.data.repository.RaceRepository
+import androidx.lifecycle.viewModelScope
+import com.racerush.app.domain.usecase.AuthResult
+import com.racerush.app.domain.usecase.FormErrors
+import com.racerush.app.domain.usecase.LoginUseCase
+import com.racerush.app.domain.usecase.RegisterUseCase
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
-/** Errores por campo; null significa campo válido. */
-data class AuthFormErrors(
-    @StringRes val name: Int? = null,
-    @StringRes val email: Int? = null,
-    @StringRes val password: Int? = null,
-    @StringRes val confirm: Int? = null
-) {
-    val isValid get() = name == null && email == null && password == null && confirm == null
-}
+data class AuthUiState(
+    val loading: Boolean = false,
+    val errors: FormErrors = FormErrors(),
+    val wrongCredentials: Boolean = false,
+    val emailTaken: Boolean = false,
+    val success: Boolean = false
+)
 
-/**
- * ViewModel de los formularios de inicio de sesión y registro.
- * Solo valida localmente; la autenticación real (Firebase Auth) llega en el siguiente avance.
- */
+/** ViewModel de los formularios de inicio de sesión y registro (formulario 1). */
 class AuthViewModel(
-    private val repository: RaceRepository = FakeRaceRepository
+    private val loginUseCase: LoginUseCase,
+    private val registerUseCase: RegisterUseCase
 ) : ViewModel() {
 
-    private val _errors = MutableLiveData(AuthFormErrors())
-    val errors: LiveData<AuthFormErrors> = _errors
+    private val _state = MutableStateFlow(AuthUiState())
+    val state: StateFlow<AuthUiState> = _state.asStateFlow()
 
-    private val _success = MutableLiveData(false)
-    val success: LiveData<Boolean> = _success
+    fun login(email: String, password: String) = execute { loginUseCase(email, password) }
 
-    fun login(email: String, password: String) {
-        val result = AuthFormErrors(
-            email = validateEmail(email),
-            password = validatePassword(password)
-        )
-        _errors.value = result
-        if (result.isValid && repository.login(email.trim(), password)) _success.value = true
-    }
+    fun register(name: String, email: String, password: String, confirm: String) =
+        execute { registerUseCase(name, email, password, confirm) }
 
-    fun register(name: String, email: String, password: String, confirm: String) {
-        val result = AuthFormErrors(
-            name = if (name.isBlank()) R.string.error_required else null,
-            email = validateEmail(email),
-            password = validatePassword(password),
-            confirm = when {
-                confirm.isEmpty() -> R.string.error_required
-                confirm != password -> R.string.error_password_match
-                else -> null
+    fun onNavigated() = _state.update { it.copy(success = false) }
+
+    private fun execute(action: suspend () -> AuthResult) {
+        if (_state.value.loading) return
+        _state.value = AuthUiState(loading = true)
+        viewModelScope.launch {
+            _state.value = when (val result = action()) {
+                AuthResult.Success -> AuthUiState(success = true)
+                AuthResult.WrongCredentials -> AuthUiState(wrongCredentials = true)
+                AuthResult.EmailTaken -> AuthUiState(emailTaken = true)
+                is AuthResult.Invalid -> AuthUiState(errors = result.errors)
             }
-        )
-        _errors.value = result
-        if (result.isValid && repository.register(name.trim(), email.trim(), password)) _success.value = true
-    }
-
-    /** Se llama después de navegar para no repetir la navegación al volver. */
-    fun onNavigated() { _success.value = false }
-
-    private fun validateEmail(email: String): Int? = when {
-        email.isBlank() -> R.string.error_required
-        !Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches() -> R.string.error_email
-        else -> null
-    }
-
-    private fun validatePassword(password: String): Int? = when {
-        password.isEmpty() -> R.string.error_required
-        password.length < 6 -> R.string.error_password
-        else -> null
+        }
     }
 }

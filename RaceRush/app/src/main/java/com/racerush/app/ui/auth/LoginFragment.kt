@@ -4,18 +4,21 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
-import androidx.navigation.fragment.findNavController
 import com.racerush.app.R
 import com.racerush.app.databinding.FragmentLoginBinding
+import com.racerush.app.ui.common.appViewModels
+import com.racerush.app.ui.common.collectWhileStarted
+import com.racerush.app.ui.common.errorText
+import com.racerush.app.ui.common.navigateSafe
+import com.racerush.app.ui.common.slideUpIn
 
-/** Formulario 1 (parte A): inicio de sesión. */
 class LoginFragment : Fragment() {
 
     private var _binding: FragmentLoginBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: AuthViewModel by viewModels()
+    private val viewModel by appViewModels { AuthViewModel(it.login, it.register) }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentLoginBinding.inflate(inflater, container, false)
@@ -23,24 +26,21 @@ class LoginFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        binding.formCard.slideUpIn(150)
         binding.btnLogin.setOnClickListener {
-            viewModel.login(
-                binding.etEmail.text?.toString().orEmpty(),
-                binding.etPassword.text?.toString().orEmpty()
-            )
+            viewModel.login(binding.etEmail.text?.toString().orEmpty(), binding.etPassword.text?.toString().orEmpty())
         }
-        binding.btnGoRegister.setOnClickListener {
-            findNavController().navigate(R.id.action_login_to_register)
-        }
+        binding.btnGoRegister.setOnClickListener { navigateSafe(R.id.action_login_to_register) }
 
-        viewModel.errors.observe(viewLifecycleOwner) { e ->
-            binding.tilEmail.error = e.email?.let { getString(it) }
-            binding.tilPassword.error = e.password?.let { getString(it) }
-        }
-        viewModel.success.observe(viewLifecycleOwner) { ok ->
-            if (ok) {
+        collectWhileStarted(viewModel.state) { s ->
+            binding.progress.isVisible = s.loading
+            binding.btnLogin.isEnabled = !s.loading
+            binding.tilEmail.error = errorText(s.errors.email)
+            binding.tilPassword.error = errorText(s.errors.password)
+                ?: if (s.wrongCredentials) getString(R.string.error_wrong_credentials) else null
+            if (s.success) {
                 viewModel.onNavigated()
-                findNavController().navigate(R.id.action_login_to_menu)
+                navigateSafe(R.id.action_login_to_home)
             }
         }
     }

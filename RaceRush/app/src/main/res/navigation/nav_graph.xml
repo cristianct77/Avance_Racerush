@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Grafo de navegación: todas las pantallas del juego y sus transiciones -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,28 +9,63 @@
     <fragment
         android:id="@+id/splashFragment"
         android:name="com.racerush.app.ui.splash.SplashFragment"
-        android:label="Splash"
         tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/action_splash_to_onboarding"
+            app:destination="@id/onboardingFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_splash_to_login"
             app:destination="@id/loginFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
             app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splash_to_home"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.racerush.app.ui.onboarding.OnboardingFragment"
+        tools:layout="@layout/fragment_onboarding">
+        <argument
+            android:name="fromMenu"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <action
+            android:id="@+id/action_onboarding_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popUpTo="@id/onboardingFragment"
             app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
         android:id="@+id/loginFragment"
         android:name="com.racerush.app.ui.auth.LoginFragment"
-        android:label="Login"
         tools:layout="@layout/fragment_login">
         <action
             android:id="@+id/action_login_to_register"
             app:destination="@id/registerFragment"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/fade_out" />
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
         <action
-            android:id="@+id/action_login_to_menu"
-            app:destination="@id/mainMenuFragment"
+            android:id="@+id/action_login_to_home"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="true" />
     </fragment>
@@ -37,117 +73,205 @@
     <fragment
         android:id="@+id/registerFragment"
         android:name="com.racerush.app.ui.auth.RegisterFragment"
-        android:label="Register"
         tools:layout="@layout/fragment_register">
         <action
-            android:id="@+id/action_register_to_menu"
-            app:destination="@id/mainMenuFragment"
+            android:id="@+id/action_register_to_home"
+            app:destination="@id/homeFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
             app:popUpTo="@id/loginFragment"
             app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
-        android:id="@+id/mainMenuFragment"
-        android:name="com.racerush.app.ui.menu.MainMenuFragment"
-        android:label="Menu"
-        tools:layout="@layout/fragment_main_menu">
+        android:id="@+id/homeFragment"
+        android:name="com.racerush.app.ui.home.HomeFragment"
+        tools:layout="@layout/fragment_home">
         <action
-            android:id="@+id/action_menu_to_garage"
-            app:destination="@id/garageFragment" />
+            android:id="@+id/action_home_to_track"
+            app:destination="@id/trackSelectFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
         <action
-            android:id="@+id/action_menu_to_championship"
-            app:destination="@id/championshipFragment" />
+            android:id="@+id/action_home_to_garage"
+            app:destination="@id/garageFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
         <action
-            android:id="@+id/action_menu_to_settings"
-            app:destination="@id/settingsFragment" />
+            android:id="@+id/action_home_to_championship"
+            app:destination="@id/championshipFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
         <action
-            android:id="@+id/action_menu_to_notifications"
-            app:destination="@id/notificationsFragment" />
+            android:id="@+id/action_home_to_leaderboard"
+            app:destination="@id/leaderboardFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_home_to_profile"
+            app:destination="@id/profileFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_home_to_settings"
+            app:destination="@id/settingsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_home_to_notifications"
+            app:destination="@id/notificationsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_home_to_onboarding"
+            app:destination="@id/onboardingFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_home_to_login"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
         android:id="@+id/garageFragment"
         android:name="com.racerush.app.ui.garage.GarageFragment"
-        android:label="Garage"
         tools:layout="@layout/fragment_garage">
-        <argument
-            android:name="playFlow"
-            android:defaultValue="true"
-            app:argType="boolean" />
-        <action
-            android:id="@+id/action_garage_to_track"
-            app:destination="@id/trackSelectFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/trackSelectFragment"
         android:name="com.racerush.app.ui.track.TrackSelectFragment"
-        android:label="Track"
         tools:layout="@layout/fragment_track_select">
         <action
             android:id="@+id/action_track_to_race"
-            app:destination="@id/raceFragment" />
+            app:destination="@id/raceFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out" />
     </fragment>
 
     <fragment
         android:id="@+id/raceFragment"
         android:name="com.racerush.app.ui.race.RaceFragment"
-        android:label="Race"
         tools:layout="@layout/fragment_race">
+        <argument
+            android:name="trackId"
+            android:defaultValue="1"
+            app:argType="integer" />
+        <argument
+            android:name="mode"
+            android:defaultValue="QUICK"
+            app:argType="string" />
         <action
             android:id="@+id/action_race_to_result"
-            app:destination="@id/raceResultFragment"
+            app:destination="@id/resultFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
             app:popUpTo="@id/raceFragment"
             app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
-        android:id="@+id/raceResultFragment"
-        android:name="com.racerush.app.ui.results.RaceResultFragment"
-        android:label="Result"
-        tools:layout="@layout/fragment_race_result">
+        android:id="@+id/resultFragment"
+        android:name="com.racerush.app.ui.results.ResultFragment"
+        tools:layout="@layout/fragment_result">
         <action
             android:id="@+id/action_result_to_race"
             app:destination="@id/raceFragment"
-            app:popUpTo="@id/raceResultFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popUpTo="@id/resultFragment"
             app:popUpToInclusive="true" />
         <action
             android:id="@+id/action_result_to_championship"
             app:destination="@id/championshipFragment"
-            app:popUpTo="@id/mainMenuFragment" />
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false" />
     </fragment>
 
     <fragment
         android:id="@+id/championshipFragment"
         android:name="com.racerush.app.ui.championship.ChampionshipFragment"
-        android:label="Championship"
         tools:layout="@layout/fragment_championship">
         <action
             android:id="@+id/action_championship_to_join"
-            app:destination="@id/joinChampionshipFragment" />
+            app:destination="@id/joinChampionshipFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_championship_to_race"
+            app:destination="@id/raceFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out" />
     </fragment>
 
     <fragment
         android:id="@+id/joinChampionshipFragment"
         android:name="com.racerush.app.ui.championship.JoinChampionshipFragment"
-        android:label="Join"
-        tools:layout="@layout/fragment_join_championship" />
+        tools:layout="@layout/fragment_join_championship">
+    </fragment>
 
     <fragment
         android:id="@+id/notificationsFragment"
         android:name="com.racerush.app.ui.notifications.NotificationsFragment"
-        android:label="Notifications"
-        tools:layout="@layout/fragment_notifications" />
+        tools:layout="@layout/fragment_notifications">
+    </fragment>
+
+    <fragment
+        android:id="@+id/leaderboardFragment"
+        android:name="com.racerush.app.ui.leaderboard.LeaderboardFragment"
+        tools:layout="@layout/fragment_leaderboard">
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.racerush.app.ui.profile.ProfileFragment"
+        tools:layout="@layout/fragment_profile">
+    </fragment>
 
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.racerush.app.ui.settings.SettingsFragment"
-        android:label="Settings"
         tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settings_to_onboarding"
+            app:destination="@id/onboardingFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
         <action
             android:id="@+id/action_settings_to_login"
             app:destination="@id/loginFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
             app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
     </fragment>
+
 </navigation>

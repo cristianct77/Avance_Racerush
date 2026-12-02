@@ -2,37 +2,37 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/rr_dark"
+    android:background="@drawable/bg_screen"
     android:gravity="center"
     android:orientation="vertical">
 
+    <com.racerush.app.ui.common.CarPreviewView
+        android:id="@+id/preview"
+        android:layout_width="220dp"
+        android:layout_height="220dp" />
+
     <TextView
+        android:id="@+id/tvTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:text="@string/app_title"
+        android:textAppearance="@style/TextAppearance.RaceRush.Display"
         android:textColor="@color/rr_yellow"
-        android:textSize="44sp"
-        android:textStyle="bold|italic"
-        android:letterSpacing="0.1" />
-
-    <ImageView
-        android:layout_width="72dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="16dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_checkered" />
+        android:textSize="48sp" />
 
     <TextView
+        android:id="@+id/tvTagline"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="6dp"
         android:text="@string/tagline"
-        android:textColor="@color/rr_white"
-        android:textSize="16sp" />
+        android:textAppearance="@style/TextAppearance.RaceRush.Label" />
 
-    <ProgressBar
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginTop="40dp"
+        android:indeterminate="true"
         android:indeterminateTint="@color/rr_red" />
 </LinearLayout>

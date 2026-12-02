@@ -4,18 +4,22 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.racerush.app.R
 import com.racerush.app.databinding.FragmentRegisterBinding
+import com.racerush.app.ui.common.appViewModels
+import com.racerush.app.ui.common.collectWhileStarted
+import com.racerush.app.ui.common.errorText
+import com.racerush.app.ui.common.navigateSafe
+import com.racerush.app.ui.common.slideUpIn
 
-/** Formulario 1 (parte B): registro de un nuevo piloto. */
 class RegisterFragment : Fragment() {
 
     private var _binding: FragmentRegisterBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: AuthViewModel by viewModels()
+    private val viewModel by appViewModels { AuthViewModel(it.login, it.register) }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentRegisterBinding.inflate(inflater, container, false)
@@ -23,10 +27,9 @@ class RegisterFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        binding.header.tvTitle.setText(R.string.register_title)
-        binding.header.btnBack.setOnClickListener { findNavController().navigateUp() }
+        binding.formCard.slideUpIn(100)
+        binding.btnBack.setOnClickListener { findNavController().navigateUp() }
         binding.btnGoLogin.setOnClickListener { findNavController().navigateUp() }
-
         binding.btnRegister.setOnClickListener {
             viewModel.register(
                 binding.etName.text?.toString().orEmpty(),
@@ -36,16 +39,17 @@ class RegisterFragment : Fragment() {
             )
         }
 
-        viewModel.errors.observe(viewLifecycleOwner) { e ->
-            binding.tilName.error = e.name?.let { getString(it) }
-            binding.tilEmail.error = e.email?.let { getString(it) }
-            binding.tilPassword.error = e.password?.let { getString(it) }
-            binding.tilConfirm.error = e.confirm?.let { getString(it) }
-        }
-        viewModel.success.observe(viewLifecycleOwner) { ok ->
-            if (ok) {
+        collectWhileStarted(viewModel.state) { s ->
+            binding.progress.isVisible = s.loading
+            binding.btnRegister.isEnabled = !s.loading
+            binding.tilName.error = errorText(s.errors.name)
+            binding.tilEmail.error = errorText(s.errors.email)
+                ?: if (s.emailTaken) getString(R.string.error_email_taken) else null
+            binding.tilPassword.error = errorText(s.errors.password)
+            binding.tilConfirm.error = errorText(s.errors.confirm)
+            if (s.success) {
                 viewModel.onNavigated()
-                findNavController().navigate(R.id.action_register_to_menu)
+                navigateSafe(R.id.action_register_to_home)
             }
         }
     }
